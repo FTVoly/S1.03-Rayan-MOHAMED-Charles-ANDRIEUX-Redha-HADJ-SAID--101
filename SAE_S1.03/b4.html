@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SAÉ S1.03 - Semaine B4</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Introduction</a>
+                <a class="nav-link" href="questions.html">Questions</a>
+                <a class="nav-link" href="b3.html">Semaine B3</a>
+                <a class="nav-link active" href="b4.html">Semaine B4</a>
+                <a class="nav-link" href="b5_b6.html">Semaine B5/B6</a>
+                <a class="nav-link" href="conclusion.html">Conclusion</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center shadow">
+        <div class="container">
+            <h1>Semaine S1-B4</h1>
+            <p class="lead">Installation du Serveur Web et Déploiement</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">1. Installation et configuration du serveur Web</h3>
+            <div class="card shadow-sm border-start border-primary border-4">
+                <div class="card-body">
+                    <p><strong>Service choisi :</strong> Nous avons opté pour le serveur HTTP <strong>Apache2</strong> pour sa fiabilité et sa gestion native des permissions Linux.</p>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <strong>⚠️ Incident technique rencontré :</strong><br>
+                        Lors de l'installation via <code>apt</code>, un conflit de verrou (<code>/var/lib/dpkg/lock-frontend</code>) a bloqué le processus. Cela indiquait qu'un autre processus utilisait déjà le gestionnaire de paquets en arrière-plan.
+                    </div>
+                    
+                    <p><strong>Résolution :</strong> Nous avons attendu la libération du verrou par le système, puis l'installation a pu se terminer avec succès.</p>
+                    <p><strong>Validation :</strong> L'accès à l'adresse IP de la VM depuis le navigateur de l'hôte affiche bien la page par défaut d'Apache. Le port <strong>80</strong> est donc ouvert et le service actif.</p>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B4/active running.jpg" class="figure-img img-fluid rounded" alt="Image de l'active running'">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            La ligne Atvive (running) nous montre que le serveur fonctionne.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B4/appache default page.jpg" class="figure-img img-fluid rounded" alt="Image de la page par défaut Apache2">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            L'affichage de la page défaut Apache nous montre que la liaison est bonne.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">2. Gestion des droits pour le déploiement</h3>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Pourquoi modifier les droits ?</h5>
+                            <p class="card-text">L'objectif était de permettre le transfert de fichiers (upload) sans avoir à utiliser le compte critique "root".</p>
+                            
+                            <ul class="list-group list-group-flush mt-3">
+                                <li class="list-group-item"><strong>Action réalisée :</strong> Le répertoire <code>/var/www/html</code> a été attribué à l'utilisateur <code>admin_Gr3_Rayan03</code> et au groupe <code>www-data</code>.</li>
+                                <li class="list-group-item"><strong>Vérification :</strong> La commande <code>ls -la</code> confirme que nos fichiers (comme index.html) appartiennent désormais bien à notre administrateur et non plus à root.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B4/ls -la var www html.jpg" class="figure-img img-fluid rounded" alt="Image de la commande ls -la /var/www/html">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            ls -la var www html : Cette commande sert à lister le contenu du dossier où se trouve nôtre site web en affichant tous les détails.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">3. Configuration VS Code & Dépannage (AC 3)</h3>
+            <p>Nous utilisons l'extension SFTP de Visual Studio Code configurée via le fichier <code>sftp.json</code> (Host: 192.168.71.128, User: admin_Gr3_Rayan03, Remote Path: /var/www/html).</p>
+
+            <h5 class="mt-4 mb-3">Problèmes rencontrés et Solutions :</h5>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-danger h-100 shadow-sm">
+                        <div class="card-header bg-danger text-white">Erreur "Missing targets"</div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                L'extension ne trouvait pas les fichiers à envoyer.
+                                <br><br>
+                                <strong>Diagnostic :</strong> Le fichier <code>index.html</code> était mal placé (dans le dossier caché <code>.vscode</code> au lieu de la racine).
+                                <br>
+                                <strong>Solution :</strong> Le fichier a été déplacé à la racine du projet pour être reconnu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-warning h-100 shadow-sm">
+                        <div class="card-header bg-warning text-dark">Erreur "Cancelled"</div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                Le transfert s'annulait immédiatement.
+                                <br><br>
+                                <strong>Diagnostic :</strong> Échec d'authentification SSH.
+                                <br>
+                                <strong>Solution :</strong> Nous avons validé manuellement le mot de passe dans l'invite de saisie sécurisée de VS Code lors de l'action "Upload File".
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-success mt-4 text-center">
+                <strong>Résultat final :</strong> La synchronisation est opérationnelle, assurant un flux de travail continu entre notre machine hôte et la VM.
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B4/test site.jpg" class="figure-img img-fluid rounded" alt="V1 du site web">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            Cette image nous montre le bon fonctionnement du site.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <a href="b5_b6.html" class="btn btn-outline-primary">Rapport de la semaine suivante</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 bg-primary text-white">
+        <p>©2025 - Groupe 3 - Rayan MOHAMED, Charles ANDRIEUX, Redha HADJ-SAID</p>
+    </footer>
+
+</body>
+</html>

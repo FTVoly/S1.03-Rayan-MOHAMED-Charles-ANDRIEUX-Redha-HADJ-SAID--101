@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>SAÉ S1.03 - Questions théoriques</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Introduction</a>
+                    <a class="nav-link active" href="questions.html">Questions</a>
+                    <a class="nav-link" href="b3.html">Semaine B3</a>
+                    <a class="nav-link" href="b4.html">Semaine B4</a>
+                    <a class="nav-link" href="b5_b6.html">Semaine B5/B6</a>
+                    <a class="nav-link" href="conclusion.html">Conclusion</a>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero-section text-center">
+            <h1>Questions</h1>
+            <p>Concepts fondamentaux de la virtualisation</p>
+        </header>
+
+        <main class="container my-5">
+            <div class="card p-4 shadow-sm mb-4 border-start border-primary border-4">
+                <h3>Définition de la virtualisation</h3>
+                <p>La virtualisation permet de créer et d'exécuter une ou plusieurs représentations virtuelles d'un ordinateur (invités) avec ses différentes ressources sur une seule machine physique (hôte).</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 p-4 shadow-sm border-info">
+                        <h4>L'Émulation</h4>
+                        <p>L'émulation consiste à imiter le fonctionnement complet d'un matériel (processeur, carte mère) pour faire tourner un logiciel sur une architecture différente.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 p-4 shadow-sm border-success">
+                        <h4>La Simulation</h4>
+                        <p>La simulation reproduit le comportement global d'un système à l'aide d'un modèle logique, sans nécessairement imiter chaque composant physique.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="mt-5 p-4 bg-white rounded shadow-sm border-start border-warning border-4">
+                <h3>Type de virtualisation pour nos environnements</h3>
+                <p>Le sujet nous demande de distinguer les types de virtualisation pour trois outils spécifiques :</p>
+                
+                <div class="row mt-4 g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-info shadow-sm">
+                            <div class="card-header bg-info text-white fw-bold">VirtualBox et VMWare Workstation</div>
+                            <div class="card-body">
+                                <p>Ce sont des hyperviseurs de <strong>Type 2 (Hébergés)</strong>. Ils s'installent comme des applications sur un système d'exploitation hôte déjà existant (comme Windows ou macOS).</p>
+                                <p class="small text-muted">C'est ce que nous utilisons en TP car cela nous permet de garder notre environnement habituel tout en faisant tourner Debian.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-dark shadow-sm">
+                            <div class="card-header bg-dark text-white fw-bold">Stratus</div>
+                            <div class="card-body">
+                                <p>L'environnement Stratus est généralement associé à la virtualisation de <strong>Type 1 (Natif / Bare Metal)</strong>. L'hyperviseur est installé directement sur le matériel physique du serveur.</p>
+                                <p class="small text-muted">C'est une solution plus performante pour les entreprises car il n'y a pas d'OS intermédiaire qui consomme des ressources.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5 p-4 bg-white rounded shadow-sm border-start border-danger border-4">
+                <h3>Sauvegarde de la machine virtuelle</h3>
+                <p>
+                    Pour répondre à la question sur la sauvegarde, il est essentiel de comprendre que sous VMware, notre machine n'est pas "dans les nuages" mais bien stockée physiquement sous forme de fichiers sur notre support de stockage.
+                </p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card shadow-sm border-secondary">
+                            <div class="card-header bg-secondary text-white fw-bold">Détails techniques (VMware Workstation)</div>
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-3 text-muted">Format des fichiers</h6>
+                                <p class="card-text">
+                                    Ma machine virtuelle est en réalité un dossier contenant plusieurs types de fichiers spécifiques :
+                                </p>
+                                <ul>
+                                    <li><strong>Le fichier .vmx :</strong> C'est le "cerveau" de la machine, il contient tous les réglages (mémoire RAM, nombre de processeurs, configuration réseau).</li>
+                                    <li><strong>Le fichier .vmdk :</strong> C'est le disque dur virtuel. C'est le fichier le plus lourd car il contient tout le système Debian et nos fichiers web.</li>
+                                    <li><strong>Les snapshots (.vmsn) :</strong> Ce sont les points de restauration que nous créons pour revenir en arrière en cas d'erreur.</li>
+                                </ul>
+                                
+                                <h6 class="card-subtitle mt-4 mb-3 text-muted">Lieu de stockage</h6>
+                                <p class="card-text">
+                                Nous avons choisi de stocker la machine virtuelle sur un disque local, puis nous avions un Google Drive commun où nous avions mis la machine afin que tout le monde puisse l'utiliser. 
+                                </p>
+                                <p class="small text-muted">
+                                    <em>Note personnelle :</em> L'avantage de ce format dossier est la portabilité. On peut copier ce dossier sur un autre PC et relancer exactement la même machine sans rien réinstaller.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5 p-4 bg-white rounded shadow-sm border-start border-success border-4">
+                <h3 class="text-dark">4. Choix techniques et justifications lors de la création</h3>
+                <p>
+                    La création d'une machine virtuelle sous VMware nécessite de configurer plusieurs paramètres matériels. Voici les choix que nous avons faits pour notre environnement Debian et leurs justifications techniques.
+                </p>
+
+                <div class="row mt-4 g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-light shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Système d'exploitation : Debian</h5>
+                                <p class="card-text">
+                                    Nous avons choisi la distribution <strong>Debian</strong> car c'est un système réputé pour sa grande stabilité et sa légèreté, ce qui est idéal pour un serveur web. C'est également un standard dans le monde de l'administration système.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card h-100 border-light shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Mémoire vive (RAM) : 2 Go</h5>
+                                <p class="card-text">
+                                    Nous avons alloué <strong>2 Go de RAM</strong>. Ce choix permet de faire fonctionner Debian de manière fluide tout en laissant assez de ressources à notre machine physique (l'hôte) pour faire tourner Windows et VS Code simultanément.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card h-100 border-light shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Disque Dur : 20 Go (Dynamique)</h5>
+                                <p class="card-text">
+                                    L'espace de <strong>20 Go</strong> est largement suffisant pour un serveur Apache et notre site web. Nous avons choisi un disque "scindé en plusieurs fichiers" pour faciliter la sauvegarde et le déplacement du dossier de la machine.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card h-100 border-light shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Réseau : Mode NAT / Host-Only</h5>
+                                <p class="card-text">
+                                    Ce réglage nous permet d'isoler la machine virtuelle tout en lui permettant de communiquer avec notre PC physique via une adresse IP spécifique (ex: <code>192.168.71.128</code>), ce qui est indispensable pour le déploiement SFTP.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-3 bg-light rounded border">
+                    <h5 class="mb-3 text-center">Preuve de configuration</h5>
+                    <p class="text-center">La capture ci-dessous montre la validation de notre configuration sur le réseau interne.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-8 offset-md-2">
+                            <figure class="figure p-2 bg-white border rounded shadow-sm w-100 text-center">
+                                <img src="assets/img/questions/image.jpg" class="figure-img img-fluid rounded" alt="Capture des réglages VMware">
+                                <figcaption class="figure-caption fw-bold mt-2">
+                                    Figure 1 : Réglages matériels de la machine virtuelle sous VMware
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center py-4 bg-primary text-white"><p>©2025 - Groupe 3 - Rayan MOHAMED, Charles ANDRIEUX, Redha HADJ-SAID</p></footer>
+    </body>
+</html>

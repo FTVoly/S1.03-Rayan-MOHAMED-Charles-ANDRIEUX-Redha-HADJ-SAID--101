@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SAÉ S1.03 - Semaines B5 & B6</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Introduction</a>
+                <a class="nav-link" href="questions.html">Questions</a>
+                <a class="nav-link" href="b3.html">Semaine B3</a>
+                <a class="nav-link" href="b4.html">Semaine B4</a>
+                <a class="nav-link active" href="b5_b6.html">Semaine B5/B6</a>
+                <a class="nav-link" href="conclusion.html">Conclusion</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center shadow">
+        <div class="container">
+            <h1>Semaines B5 & B6</h1>
+            <p class="lead">Développement Web et Intégration du Contenu</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">Semaine B5 : Structure et Design (HTML/CSS)</h3>
+            <p>Nous avons commencé par définir l'arborescence du site pour qu'il soit simple à naviguer. Au lieu de partir d'une page blanche complète, nous avons fait des choix techniques pour gagner du temps et assurer un rendu propre.</p>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="card h-100 border-primary shadow-sm">
+                        <div class="card-header bg-primary text-white">Choix du Framework : Bootstrap 5</div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                Nous avons choisi d'utiliser <strong>Bootstrap 5</strong> via CDN. 
+                            </p>
+                            <ul>
+                                <li><strong>Pourquoi ?</strong> Cela nous permet d'avoir un site Responsive automatiquement.</li>
+                                <li><strong>Utilisation :</strong> Nous utilisons les classes utilitaires comme <code>container</code>, <code>navbar</code>, et le système de grille (<code>row</code>/<code>col</code>) pour la mise en page.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-dark shadow-sm">
+                        <div class="card-header bg-dark text-white">Organisation des fichiers</div>
+                        <div class="card-body">
+                            <p class="card-text">Pour éviter le désordre sur le serveur, nous avons structuré nos dossiers :</p>
+                            <pre class="bg-light p-2 rounded">
+/var/www/html/
+├── index.html
+├── style.css
+├── assets/
+│   └── img/ 
+└── b3.html, b4.html...</pre>
+                            <p class="small text-muted">Cette rigueur nous a évité bien des erreurs 404 par la suite.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">Semaine B6 : Intégration et Dépannage</h3>
+            <p>Une fois le "squelette" du site prêt, nous avons intégré le contenu textuel (les réponses aux questions sur la virtualisation) et les preuves visuelles (captures d'écran).</p>
+
+            <div class="card shadow-sm border-warning border-start border-4 mt-4">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">Difficulté rencontrée : L'affichage des images</h5>
+                    <p class="card-text">
+                        Lors de l'intégration des captures d'écran pour prouver nos configurations, les images ne s'affichaient pas (icône d'image brisée).
+                    </p>
+                    <hr>
+                    <h6>Diagnostic et Solution (AC 3) :</h6>
+                    <ol>
+                        <li><strong>Problème de chemin :</strong> Le code HTML cherchait l'image à la racine alors qu'elle était dans un sous-dossier. -> <em>Correction du lien <code>src</code>.</em></li>
+                        <li><strong>Problème de casse :</strong> Linux fait la différence entre <code>.PNG</code> et <code>.png</code>. -> <em>Renommage des fichiers pour tout uniformiser en minuscules.</em></li>
+                        <li><strong>Problème de droits :</strong> Le serveur Apache n'avait pas le droit de lecture. -> <em>Utilisation de la commande <code>chmod 755</code> sur le dossier images.</em></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">Résultat Final</h3>
+            <p>Le site est désormais fonctionnel. La navigation est fluide grâce à la barre de menu présente sur toutes les pages, et le code est séparé proprement (HTML pour le fond, CSS pour la forme).</p>
+            <div class="text-center mt-3">
+                <a href="conclusion.html" class="btn btn-primary">Voir la conclusion du projet</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 bg-primary text-white">
+        <p>&copy; 2025 - IUT de Paris Rives de Seine - Groupe 3</p>
+    </footer>
+
+</body>
+</html>

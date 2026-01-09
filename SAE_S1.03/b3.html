@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SAÉ S1.03 - Semaine B3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Introduction</a>
+                <a class="nav-link" href="questions.html">Questions</a>
+                <a class="nav-link active" href="b3.html">Semaine B3</a>
+                <a class="nav-link" href="b4.html">Semaine B4</a>
+                <a class="nav-link" href="b5_b6.html">Semaine B5/B6</a>
+                <a class="nav-link" href="conclusion.html">Conclusion</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center shadow">
+        <h1>Semaine S1-B3 : Administration Système</h1>
+        <p>Gestion des comptes, groupes et personnalisation</p>
+    </header>
+
+    <main class="container my-5">
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">1. Création du compte Administrateur</h3>
+            <p>L'usage d'un compte administrateur dédié permet de séparer les tâches d'administration système des tâches de développement quotidiennes.</p>
+            <table class="table table-striped table-hover shadow-sm">
+                <thead class="table-dark">
+                    <tr><th>Commande</th><th>Explication</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>su -</code></td><td>Permet de devenir "root" pour avoir les droits de création d'utilisateurs.</td></tr>
+                    <tr><td><code>adduser admin_Gr3_Rayan03</code></td><td>Crée l'utilisateur administrateur avec son dossier /home.</td></tr>
+                    <tr><td><code>usermod -aG sudo admin_Gr3_Rayan03</code></td><td>Ajoute l'utilisateur au groupe sudo pour les commandes privilégiées.</td></tr>
+                </tbody>
+            </table>
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B3/d admin_Gr3_Rayan03.jpg" class="figure-img img-fluid rounded" alt="Image de la commande id admin_Gr3_Rayan03">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            id admin_Gr3_Rayan03 : Cette commande confirme qu'il  y a bien un compte administrateur qui a été crée et qu’il dispose bien des droits admin.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B3/sudo whoami.jpg" class="figure-img img-fluid rounded" alt="Image de la commande sudo whoami">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            sudo whoami : Cette commande prouve que l'utilisateur peut passer en mode super-utilisateur
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">2. Gestion du groupe et des utilisateurs</h3>
+            <table class="table table-striped table-hover shadow-sm">
+                <thead class="table-dark">
+                    <tr><th>Commande</th><th>Explication</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>addgroup S1-03</code></td><td>Crée le groupe de travail pour le binôme.</td></tr>
+                    <tr><td><code>adduser Charles03_1</code></td><td>Créé le premier utilisateur membre du binôme.</td></tr>
+                    <tr><td><code>adduser Redha03_2</code></td><td>Créée le second utilisateur membre du binôme.</td></tr>
+                    <tr><td><code>usermod -aG S1-03 Charles03_1</code></td><td>Associe l'utilisateur 1 au groupe S1-03.</td></tr>
+                </tbody>
+            </table>
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B3/grep admin_Gr3_Rayan03 etc group.jpg" class="figure-img img-fluid rounded" alt="Image de la commande grep admin_Gr3_Rayan03 /etc/group">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            grep admin_Gr3_Rayan03 /etc/group : Cette commande montre tout les membres du groupe, ce qui prouve la bonne création du groupe ainsi que des membres.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3 class="text-primary border-bottom pb-2">3. Personnalisation du Prompt</h3>
+            <p>Modification du fichier <code>~/.bashrc</code> pour améliorer la lisibilité lors de l'administration.</p>
+            <table class="table table-bordered bg-white shadow-sm">
+                <thead class="table-secondary">
+                    <tr><th>Élément</th><th>Rôle technique</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>\u</code></td><td>Variable dynamique qui affiche le nom de l'utilisateur courant.</td></tr>
+                    <tr><td><code>[01;32m]</code></td><td>Code ANSI pour appliquer la couleur verte et le style gras.</td></tr>
+                    <tr><td><code>\></code></td><td>Caractère servant de séparateur visuel.</td></tr>
+                </tbody>
+            </table>
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <figure class="figure p-3 bg-light border rounded shadow-sm w-100">
+                        <img src="assets/img/S1-B3/personnalisation.jpg" class="figure-img img-fluid rounded" alt="Rendu visuel de la personnalisation">
+                        <figcaption class="figure-caption text-center fw-bold mt-2">
+                            Rendu visuel de la perosnnalisation dans l'invite de commande.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <a href="b4.html" class="btn btn-outline-primary">Rapport de la semaine suivante</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-4 bg-primary text-white"><p><p>©2025 - Groupe 3 - Rayan MOHAMED, Charles ANDRIEUX, Redha HADJ-SAID</p></p></footer>
+</body>
+</html>

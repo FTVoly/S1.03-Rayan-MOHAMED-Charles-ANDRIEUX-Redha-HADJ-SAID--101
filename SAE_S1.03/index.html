@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SAÉ S1.03 - Accueil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SAÉ S1.03</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link active" href="index.html">Introduction</a>
+                    <a class="nav-link" href="questions.html">Questions</a>
+                    <a class="nav-link" href="b3.html">Semaine B3</a>
+                    <a class="nav-link" href="b4.html">Semaine B4</a>
+                    <a class="nav-link" href="b5_b6.html">Semaine B5/B6</a>
+                    <a class="nav-link" href="conclusion.html">Conclusion</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center shadow">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Rapport de Préparation du Poste</h1>
+            <p class="lead">Projet de Virtualisation et Administration Système</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row align-items-start">
+            
+            <div class="col-md-8">
+                <h2 class="text-primary border-bottom pb-2 mb-4">Introduction au Projet</h2>
+                
+                <p class="lead text-dark">
+                    Nous devions comprendre comment fonctionne la virtualisation en créant notre propre environnement de travail Linux complet, partant de zéro.
+                </p>
+                
+                <p>
+                    Pour ce projet, nous avons travaillé en groupe pour transformer notre machine physique en un hyperviseur capable d'accueillir une machine virtuelle Debian. Ce n'était pas juste de l'installation : nous avons dû configurer le réseau, gérer les utilisateurs et les droits d'accès, et enfin transformer cette machine en serveur web.
+                </p>
+                
+                <p>
+                    Ce rapport résume tout notre travail durant la Période B. Nous y expliquons nos choix techniques, les difficultés que nous avons rencontrées et comment nous les avons résolues.
+                </p>
+                
+                <div class="alert alert-success mt-4 shadow-sm">
+                    <strong>Note importante :</strong> Ce site web, que vous consultez actuellement, est d'ailleurs le résultat final de cette installation : il est hébergé directement sur la machine virtuelle que nous avons créée.
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 shadow-sm bg-light border-0">
+                    <h4 class="text-primary mb-3">Groupe 03 - Classe 101</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">👤 <strong>Rayan MOHAMED</strong></li>
+                        <li class="mb-2">👤 <strong>Charles ANDRIEUX</strong></li>
+                        <li class="mb-2">👤 <strong>Redha HADJ-SAID</strong></li>
+                    </ul>
+                    <hr>
+                    <p class="small text-muted mb-0">
+                        SAÉ S1.03 : Installation d'un poste de travail
+                    </p>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <a href="questions.html" class="btn btn-outline-primary">Voir les questions</a>
+                    <a href="b3.html" class="btn btn-outline-dark">Voir le rapport S1-B3</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-4 bg-primary text-white">
+        <p>&copy; 2025 - Groupe 3 - Classe 101</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
